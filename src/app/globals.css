@@ -1,26 +1,114 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-ink-950: #05060d;
+  --color-ink-900: #0a0c18;
+  --color-ink-850: #0f1222;
+  --color-ink-800: #151a2e;
+  --color-ink-700: #222842;
+  --color-ink-600: #343b5c;
+  --color-ink-400: #8a91b4;
+  --color-ink-300: #aab0cf;
+  --color-ink-200: #cfd3ea;
+  --color-ink-100: #eceefa;
+  --color-violet: #8b5cf6;
+  --color-cyan: #22d3ee;
+  --color-lime: #a3e635;
+  --color-amber: #fbbf24;
+  --color-rose: #fb7185;
+  --color-emerald: #34d399;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-ink-950);
+  color: var(--color-ink-100);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(139, 92, 246, 0.16), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(34, 211, 238, 0.09), transparent 60%),
+    var(--color-ink-950);
+  background-attachment: fixed;
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(21, 26, 46, 0.78), rgba(15, 18, 34, 0.72));
+  border: 1px solid rgba(138, 145, 180, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glow-border {
+  position: relative;
+}
+.glow-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.7), rgba(34, 211, 238, 0.35), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, #c4b5fd 0%, #67e8f9 55%, #bef264 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(138, 145, 180, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(138, 145, 180, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #343b5c transparent;
+}
+
+/* Markdown inside chat */
+.md p { margin: 0.35rem 0; }
+.md ul, .md ol { margin: 0.35rem 0 0.35rem 1.1rem; }
+.md ul { list-style: disc; }
+.md ol { list-style: decimal; }
+.md li { margin: 0.15rem 0; }
+.md strong { color: #fff; }
+.md em { color: var(--color-ink-300); }
+.md table { width: 100%; border-collapse: collapse; margin: 0.5rem 0; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+.md th, .md td { border-bottom: 1px solid rgba(138, 145, 180, 0.18); padding: 0.3rem 0.4rem; text-align: left; }
+.md th { color: var(--color-ink-300); font-weight: 500; }
+.md blockquote { border-left: 2px solid var(--color-amber); padding-left: 0.6rem; color: var(--color-ink-300); font-size: 0.8rem; }
+.md code { background: rgba(138, 145, 180, 0.15); padding: 0 0.25rem; border-radius: 4px; font-size: 0.85em; }
+
+/* Print: strategy slides */
+@media print {
+  @page { size: 13.333in 7.5in; margin: 0; }
+  .no-print { display: none !important; }
+  .slide { margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+  .slide-wrap:not(:last-child) { break-after: page; page-break-after: always; }
+  html, body { height: auto !important; min-height: 0 !important; background: #0a0c18 !important; }
+  .slide-wrap { height: 7.5in !important; overflow: hidden; }
+  main > * { margin: 0 !important; }
+  .print-root { padding: 0 !important; }
 }
