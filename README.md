@@ -2,6 +2,8 @@
 
 **RISA Labs · Growth APM assignment · Challenge A (Attendee Growth)** · Prathmesh Walimbe
 
+**Live app:** https://campusfest-growth-center-omega-three.vercel.app · **3-slide PDF:** https://campusfest-growth-center-omega-three.vercel.app/RISA-Growth-Strategy-Prathmesh-Walimbe.pdf
+
 This repo answers both parts of the assignment:
 
 | Part | Deliverable | Where |
